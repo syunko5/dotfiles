@@ -1,0 +1,20 @@
+# Browser
+www-client/librewolf
+
+# Chat apps
+net-im/vesktop-bin
+net-im/signal-desktop-bin
+net-im/element-desktop-bin
+
+# Password manager
+app-admin/keepassxc
+
+# Screen recording
+media-video/obs-studio
+
+# Torrent client
+net-p2p/qbittorrent
+
+# Misc
+sys-apps/flatpak
+app-misc/openrgb

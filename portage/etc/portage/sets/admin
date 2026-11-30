@@ -1,0 +1,40 @@
+# Kernel
+sys-kernel/gentoo-sources
+sys-kernel/linux-firmware
+sys-kernel/installkernel
+sys-boot/grub
+
+# Services
+media-video/pipewire
+app-admin/sysklogd
+net-misc/chrony
+net-firewall/ufw
+net-misc/dhcpcd
+net-misc/netifrc
+net-p2p/syncthing
+
+# Fonts
+media-fonts/nerdfonts
+media-fonts/noto
+media-fonts/noto-cjk
+media-fonts/noto-emoji
+
+# Portage stuff
+app-eselect/eselect-repository
+app-portage/eix
+app-portage/gentoolkit
+
+# Cli
+app-admin/doas
+app-admin/stow
+
+# Virtualization
+app-emulation/qemu
+app-emulation/libvirt
+app-emulation/virt-manager
+
+# Btrfs support
+sys-fs/btrfs-progs
+
+# NVME udev rules
+sys-block/io-scheduler-udev-rules

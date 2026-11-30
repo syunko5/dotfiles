@@ -1,0 +1,19 @@
+# Text editor
+app-editors/neovim
+dev-util/tree-sitter-cli # Neovim dependency
+
+# File manager
+app-misc/lf
+
+# Task manager
+sys-process/btop
+
+# Audio manager
+media-sound/pulsemixer
+
+# Misc
+app-misc/fastfetch
+net-misc/yt-dlp
+net-news/newsraft
+app-misc/tealdeer
+app-arch/7zip

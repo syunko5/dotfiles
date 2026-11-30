@@ -1,0 +1,35 @@
+# Sway core
+gui-wm/sway
+gui-apps/swaybg
+x11-libs/gdk-pixbuf #Swaybg dependency
+gui-apps/swayidle
+gui-apps/swaylock
+
+# Companion Apps
+x11-misc/rofi
+gui-apps/waybar
+gui-apps/mako
+x11-libs/libnotify # Mako dependency
+x11-misc/gammastep
+
+gui-terms/foot
+xfce-base/thunar
+media-gfx/imv
+media-video/mpv
+app-text/zathura
+app-text/zathura-pdf-mupdf # Zathura pdf support
+
+# Screensharing and clipboard
+gui-libs/xdg-desktop-portal-wlr
+gui-apps/wl-clipboard
+
+# Screenshots
+gui-apps/grim
+gui-apps/slurp
+
+# QT Theming
+gui-apps/qt6ct
+
+# XDG Stuff
+x11-misc/xdg-user-dirs
+x11-misc/xdg-utils
