@@ -1,0 +1,5 @@
+gui-apps/waybar tray -logind
+dev-libs/libdbusmenu gtk3
+dev-cpp/gtkmm X
+dev-cpp/cairomm X
+x11-libs/gtk+ X

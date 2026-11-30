@@ -1,0 +1,22 @@
+@theme "/usr/share/rofi/themes/gruvbox-dark.rasi"
+
+configuration {
+    font: "JetBrainsMonoNerdFont 14";
+    drun-display-format: "{name}";
+    show-icons: true;
+    kb-row-down: "Control+j,Down,Control+n";
+    kb-row-up: "Control+k,Up,Control+p";
+    kb-accept-entry: "Return,KP_Enter";
+    kb-remove-to-eol: "";
+}
+element-icon {
+    size: 32px;
+}
+
+listview {
+    lines: 10;
+}
+
+window {
+    width: 20%;
+}

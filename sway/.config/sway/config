@@ -1,0 +1,221 @@
+# Autostart
+exec --no-startup-id dbus-update-activation-environment --all
+exec mako
+exec gammastep -l -34.76:-55.75 -t 6500:4000
+
+bar {
+    id waybar
+    swaybar_command waybar
+    # mode hide
+}
+
+# Variables
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+
+set $term foot
+set $menu rofi -show drun
+set $files thunar
+set $browser librewolf
+
+# Display config
+
+output DP-1 resolution 3840x2160@240hz render_bit_depth 10 hdr off scale 1
+output DP-2 resolution 1920x1080@360hz transform 90 pos 0 0
+
+bindsym $mod+shift+p exec swaymsg output DP-1 hdr toggle
+bindsym $mod+shift+m exec swaymsg output DP-2 toggle
+
+output * allow_tearing yes
+output * max_render_time off
+
+# output * bg $HOME/pictures/walls/lain1.jpg fill
+
+exec swayidle -w \
+    timeout 60 'swaylock -f -c 000000' \
+    timeout 120 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 000000'
+
+workspace 1 output DP-2
+workspace 2 output DP-1
+workspace 3 output DP-1
+workspace 4 output DP-1
+workspace 5 output DP-1
+workspace 6 output DP-1
+workspace 7 output DP-1
+workspace 8 output DP-1
+workspace 9 output DP-1
+# workspace 10 output DP-1
+
+
+# Output config
+
+input type:pointer {
+    accel_profile flat
+}
+
+  seat * hide_cursor 5000
+  seat * hide_cursor when-typing enable
+
+input type:keyboard {
+    xkb_layout "us,us"
+    xkb_variant "colemak"
+    xkb_options caps:backspace
+    repeat_delay 200
+    repeat_rate 35
+}
+
+bindsym $mod+alt+space exec swaymsg 'input type:keyboard xkb_switch_layout next' && notify-send 'Changed keyboard layout'
+
+# Keybinds
+
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec $term -a 'flying'
+bindsym $mod+d exec $menu
+bindsym $mod+w exec $browser
+bindsym $mod+Shift+w exec $browser --private-window
+bindsym $mod+e exec $files
+bindsym $mod+a exec $term -a 'flying' pulsemixer
+
+bindsym $mod+q kill
+floating_modifier $mod normal
+
+bindsym $mod+Shift+r reload
+bindsym $mod+escape exec powermenu
+
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+
+bindsym $mod+alt+$left workspace prev
+bindsym $mod+alt+$right workspace next
+
+bindsym $mod+Shift+alt+$left move workspace prev
+bindsym $mod+Shift+alt+$right move workspace next
+
+bindsym $mod+z workspace number 1
+bindsym $mod+1 workspace number 2
+bindsym $mod+2 workspace number 3
+bindsym $mod+3 workspace number 4
+bindsym $mod+4 workspace number 5
+bindsym $mod+5 workspace number 6
+bindsym $mod+6 workspace number 7
+bindsym $mod+7 workspace number 8
+bindsym $mod+8 workspace number 9
+
+bindsym $mod+Shift+z move container to workspace number 1
+bindsym $mod+Shift+1 move container to workspace number 2
+bindsym $mod+Shift+2 move container to workspace number 3
+bindsym $mod+Shift+3 move container to workspace number 4
+bindsym $mod+Shift+4 move container to workspace number 5
+bindsym $mod+Shift+5 move container to workspace number 6
+bindsym $mod+Shift+6 move container to workspace number 7
+bindsym $mod+Shift+7 move container to workspace number 8
+bindsym $mod+Shift+8 move container to workspace number 9
+
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+u layout stacking
+bindsym $mod+y layout tabbed
+bindsym $mod+t layout toggle split
+
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+#bindsym $mod+a focus parent
+
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+mode "resize" {
+    bindsym $left resize grow width 100px
+    bindsym $down resize grow height 100px
+    bindsym $up resize shrink height 100px
+    bindsym $right resize shrink width 100px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# Special keys to adjust volume via Pipewire
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_SINK@ toggle && notify-send "Sound mute toggled"
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_SINK@ 5%+ --limit 1.0 && notify-send "Sound +5%"
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_SINK@ 5%- --limit 1.0 && notify-send "Sound -5%"
+bindsym $mod+m exec wpctl set-mute @DEFAULT_SOURCE@ toggle && notify-send "Microphone mute toggled"
+# Special keys to control media via playerctl
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioStop exec playerctl stop
+# Screenshots
+set $ps1 Print
+set $ps2 Control+Print
+set $ps3 Alt+Print
+set $ps4 Alt+Control+Print
+set $psf $(xdg-user-dir PICTURES)/ss/ss_$(date +"%Y%m%d%H%M%S").png
+ 
+bindsym $ps1 exec grim - | wl-copy && notify-send "Screenshot" "Copied to clipboard"
+bindsym $ps2 exec grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot" "Copied to clipboard"
+bindsym $ps3 exec grim $psf && notify-send "Screenshot" "Copied to clipboard and saved"
+bindsym $ps4 exec grim -g "$(slurp)" $psf && notify-send "Screenshot" "Copied to clipboard and saved"
+
+# Appeareance
+default_border pixel 1
+title_align center
+font JetBrainsMonoNerdFont 10
+
+gaps inner 4
+seat * xcursor_theme WhiteSur-cursors 24
+
+set $bg      #282828
+set $bg1     #3c3836
+set $fg      #ebdbb2
+set $gray    #928374
+set $red     #cc241d
+set $yellow  #d79921
+
+# class                 border  background text  indicator child_border
+client.focused          $yellow $bg1       $fg   $yellow    $yellow
+client.focused_inactive $bg1    $bg        $fg   $bg1       $bg1
+client.unfocused        $bg     $bg        $gray $bg        $bg
+client.urgent           $red    $red       $fg   $red       $red
+client.placeholder      $bg     $bg        $gray $bg        $bg
+client.background $bg
+
+# Window rules
+
+for_window [shell="xwayland"] title_format "[XWayland] %title"
+
+for_window [app_id="flying"] floating enable
+
+for_window [window_role = "pop-up"] floating enable
+for_window [window_role = "bubble"] floating enable
+for_window [window_role = "dialog"] floating enable
+for_window [window_type = "dialog"] floating enable
+for_window [window_role = "task_dialog"] floating enable
+for_window [window_type = "menu"] floating enable
+for_window [app_id = "floating"] floating enable
+for_window [app_id = "floating_update"] floating enable, resize set width 1000px height 600px
+for_window [class = "(?i)pinentry"] floating enable
+for_window [title = "Administrator privileges required"] floating enable
+
+for_window [title = "About LibreWolf"] floating enable
+for_window [window_role = "About"] floating enable
+for_window [app_id="librewolf" title="Library"] floating enable, border pixel 1, sticky enable
+for_window [title = "LibreWolf - Sharing Indicator"] kill
+for_window [title = "LibreWolf — Sharing Indicator"] kill
+
+for_window [class="^(steam$)" title="^(?!Steam$)"] floating enable
+
+include /etc/sway/config.d/*

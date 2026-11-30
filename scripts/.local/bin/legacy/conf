@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# Declare config options array
+declare -a options=(
+    "xinitrc - $HOME/.xinitrc"
+    "bashrc - $HOME/.bashrc"
+    "aliasrc - $HOME/.aliasrc"
+    "bash_profile - $HOME/.bash_profile"
+    "dwm - $HOME/suckless/dwm/config.def.h"
+    "dmenu - $HOME/suckless/dmenu/config.def.h"
+    "st - $HOME/suckless/st/config.def.h"
+)
+
+# Pipe the array into dmenu
+choice=$(printf '%s\n' "${options[@]}" |
+    dmenu -vi -i -l 20 -p 'Edit config:')
+
+# What to do if we choose a file to edit
+if [ "$choice" ]; then
+    confpath=$(printf '%s\n' "${choice}" | awk '{print $NF}')
+    $TERMINAL "$EDITOR" "$confpath"
+
+# What to do if we do escape
+else
+    echo "Program terminated." && exit 1
+fi

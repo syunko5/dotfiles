@@ -1,0 +1,4 @@
+-P "~/videos/yt/"
+-f "bv*+ba/b"
+
+--no-playlist

@@ -1,0 +1,23 @@
+#!/bin/bash
+
+declare -a options=(
+    "Lock" 
+    "Logout" 
+    "Reboot" 
+    "Shutdown" 
+)
+
+choice=$(printf '%s\n' "${options[@]}" |
+    dmenu -vi -i -l 20 -p 'Select option:')
+
+if [ "$choice" = 'Lock' ]; then
+    slock
+elif [ "$choice" = 'Logout' ]; then
+    pkill x
+elif [ "$choice" = 'Reboot' ]; then
+    reboot
+elif [ "$choice" = 'Shutdown' ]; then
+    poweroff
+else
+    exit 1
+fi

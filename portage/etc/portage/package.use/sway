@@ -1,0 +1,6 @@
+gui-wm/sway X -swaybar -swaynag
+gui-apps/swaybg gdk-pixbuf
+x11-libs/gdk-pixbuf jpeg
+gui-libs/wlroots X
+media-libs/libepoxy X
+media-libs/mesa X

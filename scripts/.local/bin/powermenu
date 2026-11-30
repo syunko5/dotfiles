@@ -1,0 +1,15 @@
+#!/bin/bash
+
+choice=$(printf '%s\n' \
+    ' Lock' \
+    '󰍃 Logout' \
+    ' Reboot' \
+    ' Shutdown' |
+    rofi -dmenu -i -l 4 -sync -p 'Select option') || exit 0
+
+case "$choice" in
+    ' Lock') swaylock -f -c 000000 ;;
+    '󰍃 Logout') swaymsg exit ;;
+    ' Reboot') loginctl reboot ;;
+    ' Shutdown') loginctl poweroff ;;
+esac
