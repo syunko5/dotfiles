@@ -1,0 +1,2 @@
+app-text/zathura-pdf-mupdf -javascript
+app-text/mupdf -javascript -opengl

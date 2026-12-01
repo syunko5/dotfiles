@@ -32,6 +32,7 @@ app-admin/stow
 app-emulation/qemu
 app-emulation/libvirt
 app-emulation/virt-manager
+net-misc/passt
 
 # Btrfs support
 sys-fs/btrfs-progs
