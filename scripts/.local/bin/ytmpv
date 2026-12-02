@@ -1,0 +1,13 @@
+#!/bin/bash
+
+url=$(rofi -dmenu -l 0 -p 'Download and watch video')
+
+if [ "$url" ]; then
+    notify-send "Downloading video"
+else 
+    notify-send "Canceled"
+fi
+
+videopath=$(yt-dlp --print after_move:filepath "$url") &&
+printf '<%s>\n' "$videopath" &&
+    mpv "$videopath"

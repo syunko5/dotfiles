@@ -1,0 +1,5 @@
+#!/bin/bash
+
+weather=$(curl https://wttr.in?0T)
+
+notify-send "$weather"

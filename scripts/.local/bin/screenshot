@@ -1,0 +1,68 @@
+#!/bin/bash
+
+# Declare screenshots path and format
+sspath="$HOME/pictures/ss/ss_$(date +"%Y%m%d%H%M%S").png"
+mon1="DP-1"
+mon2="DP-2"
+
+# Declare options array
+declare -a options=(
+    "Snip"
+    "Primary Monitor"
+    "Secondary Monitor"
+    "All Monitors"
+    )
+
+# Pipe the array into rofi
+choice=$(printf '%s\n' "${options[@]}" |
+    rofi -dmenu -l 4 -p 'Take a screenshot')
+
+
+if [[ $choice == "Snip" ]]; then
+    geometry=$(slurp) &&
+        save=$(printf '%s\n' 'Copy' 'Save' |
+        rofi -dmenu -l 2 -p 'Do you wanna save or copy it?')
+    if [[ $save == "Save" ]]; then
+        grim -g "$geometry" "$sspath" &&
+            notify-send "Screenshot" "Saved to $sspath"
+    elif [[ $save == "Copy" ]]; then
+        grim -g "$geometry" - | wl-copy &&
+            notify-send "Screenshot" "Copied"
+    fi
+
+elif [[ $choice == "Primary Monitor" ]]; then
+        save=$(printf '%s\n' 'Copy' 'Save' |
+        rofi -dmenu -l 2 -p 'Do you wanna save or copy it?')
+    if [[ $save == "Save" ]]; then
+        grim -o $mon1 "$sspath" &&
+            notify-send "Screenshot" "Saved to $sspath"
+    elif [[ $save == "Copy" ]]; then
+        grim -o $mon1 - | wl-copy &&
+            notify-send "Screenshot" "Copied"
+    fi
+
+elif [[ $choice == "Secondary Monitor" ]]; then
+        save=$(printf '%s\n' 'Copy' 'Save' |
+        rofi -dmenu -l 2 -p 'Do you wanna save or copy it?')
+    if [[ $save == "Save" ]]; then
+        grim -o $mon2 "$sspath" &&
+            notify-send "Screenshot" "Saved to $sspath"
+    elif [[ $save == "Copy" ]]; then
+        grim -o $mon2 - | wl-copy &&
+            notify-send "Screenshot" "Copied"
+    fi
+
+elif [[ $choice == "All Monitors" ]]; then
+        save=$(printf '%s\n' 'Copy' 'Save' |
+        rofi -dmenu -l 2 -p 'Do you wanna save or copy it?')
+    if [[ $save == "Save" ]]; then
+        grim "$sspath" &&
+            notify-send "Screenshot" "Saved to $sspath"
+    elif [[ $save == "Copy" ]]; then
+        grim - | wl-copy &&
+            notify-send "Screenshot" "Copied"
+    fi
+
+else
+    echo "Program terminated." && exit 1
+fi

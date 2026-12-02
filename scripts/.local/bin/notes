@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Declare notes path
+notespath="$HOME/notes/"
+
+# Show notes in the declared path and select the one to open
+selection=$(ls $notespath | rofi -dmenu -p 'Select note to open')
+
+# What to do if we selected a note
+if [ "$selection" ]; then
+$TERMINAL $EDITOR $notespath$selection
+# What to do if we don't
+else
+    echo "Program terminated." && exit 1
+fi

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# Declare config options array
+script=$(ls $HOME/.local/bin/ | rofi -dmenu -p 'Edit script')
+
+# What to do if we choose a file to Edit
+if [ "$script" ]; then
+    $TERMINAL "$EDITOR" "$HOME/.local/bin/$script"
+
+# What to do if we escape
+else
+    echo "Program terminated." && exit 1
+fi

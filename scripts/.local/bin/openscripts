@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Define script path
+scriptpath="$HOME/.local/bin/"
+
+# Show and select scripts
+option=$(ls "$scriptpath" | rofi -dmenu -p 'Select script to run')
+
+# Run the script
+$option

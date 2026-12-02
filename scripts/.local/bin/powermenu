@@ -9,7 +9,7 @@ choice=$(printf '%s\n' \
 
 case "$choice" in
     ' Lock') swaylock -f -c 000000 ;;
-    '󰍃 Logout') swaymsg exit ;;
-    ' Reboot') loginctl reboot ;;
-    ' Shutdown') loginctl poweroff ;;
+    '󰍃 Logout') prompt && swaymsg exit ;;
+    ' Reboot') prompt && loginctl reboot ;;
+    ' Shutdown') prompt && loginctl poweroff ;;
 esac

@@ -14,9 +14,9 @@ element-icon {
 }
 
 listview {
-    lines: 10;
+    lines: 5;
 }
 
 window {
-    width: 20%;
+    width: 15%;
 }

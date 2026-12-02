@@ -1,0 +1,14 @@
+#!/bin/bash
+
+choice=$(
+  { printf '%s\n' 'Nothing'; ls "$HOME/pictures/walls/"; } |
+    rofi -dmenu -p 'Select wallpaper'
+)
+
+if [[ "$choice" == "Nothing" ]]; then
+    pkill swaybg &&
+        notify-send "Wallpaper changed"
+elif [[ -n "$choice" ]]; then
+    swaybg -i $HOME/pictures/walls/$choice &&
+        notify-send "Wallpaper changed"
+fi

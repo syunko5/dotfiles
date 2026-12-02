@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# Define books folder path
+bookspath="$HOME/books"
+
+selection=$(ls $bookspath | rofi -dmenu -p 'Select book to read')
+
+if [ "$selection" ]; then
+    zathura "$bookspath/$selection"
+else
+    echo "Program terminated." && exit 1
+fi

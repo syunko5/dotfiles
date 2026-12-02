@@ -2,6 +2,9 @@ max-visible=3
 anchor=top-right
 font=JetBrainsMonoNerdFont
 
+width=500
+height=2000
+
 default-timeout=5000
 ignore-timeout=1
 

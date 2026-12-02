@@ -1,0 +1,9 @@
+#!/bin/bash
+
+choice=$(printf '%s\n' ' Yes' ' No' | rofi -dmenu -l 2 -p 'Are you sure?')
+
+case "$choice" in
+    ' Yes') exit 0 ;;
+    ' No')  exit 1 ;;
+    *)     exit 2 ;;
+esac

@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# Declare config options array
+declare -a options=(
+    "bashrc - $HOME/dotfiles/bash/.bashrc"
+    "bash_profile - $HOME/dotfiles/bash/.bash_profile"
+    "bash_logout - $HOME/dotfiles/bash/.bash_logout"
+    "fastfetch - $HOME/dotfiles/fastfetch/.config/fastfetch/config.jsonc"
+    "foot - $HOME/dotfiles/foot/.config/foot/foot.ini"
+    "mako - $HOME/dotfiles/mako/.config/mako/config"
+    "rofi - $HOME/dotfiles/rofi/.config/rofi/config.rasi"
+    "sway - $HOME/dotfiles/sway/.config/sway/config"
+    "waybarjsonc - $HOME/dotfiles/waybar/.config/waybar/config.jsonc"
+    "waybarcss - $HOME/dotfiles/waybar/.config/waybar/style.css"
+    )
+
+# Pipe the array into rofi
+choice=$(printf '%s\n' "${options[@]}" |
+    rofi -dmenu -p 'Edit config')
+
+# What to do if we choose a file to Edit
+if [ "$choice" ]; then
+    confpath=$(printf '%s\n' "${choice}" | awk '{print $NF}')
+    $TERMINAL "$EDITOR" "$confpath"
+
+# What to do if we escape
+else
+    echo "Program terminated." && exit 1
+fi
