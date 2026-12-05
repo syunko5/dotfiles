@@ -35,7 +35,7 @@ app-emulation/libvirt
 app-emulation/virt-manager
 net-misc/passt
 
-# Btrfs support
+# Btrfs
 sys-fs/btrfs-progs
 
 # NVME udev rules
