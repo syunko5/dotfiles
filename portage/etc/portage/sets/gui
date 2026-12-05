@@ -4,7 +4,6 @@ www-client/librewolf
 # Chat apps
 net-im/vesktop-bin
 net-im/signal-desktop-bin
-net-im/element-desktop-bin
 
 # Password manager
 app-admin/keepassxc

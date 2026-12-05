@@ -1,4 +1,4 @@
-gui-apps/waybar tray -logind
+gui-apps/waybar -* tray udev
 dev-libs/libdbusmenu gtk3
 dev-cpp/gtkmm X
 dev-cpp/cairomm X

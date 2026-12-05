@@ -1,0 +1,11 @@
+#!/bin/bash
+
+time=$(rofi -dmenu -l 0 -p 'Create a timer (in minutes)')
+
+if [ $time ]; then
+    sleep "$time"m &&
+    notify-send -t 15000 "Timer is done!" &&
+    mpv --no-video --no-terminal --really-quiet $HOME/videos/audio/notification.webm
+else
+    echo 'Program terminated.' && exit 1
+fi

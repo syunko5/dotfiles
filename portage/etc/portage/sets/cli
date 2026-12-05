@@ -6,7 +6,7 @@ dev-util/tree-sitter-cli # Neovim dependency
 app-misc/lf
 
 # Task manager
-sys-process/btop
+sys-process/htop
 
 # Audio manager
 media-sound/pulsemixer
@@ -17,3 +17,4 @@ net-misc/yt-dlp
 net-news/newsraft
 app-misc/tealdeer
 app-arch/7zip
+app-misc/jq

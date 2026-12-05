@@ -24,7 +24,10 @@ alias do='doas'
 alias c='clear'
 alias l='ls'
 alias h='history'
-alias p='doas emerge'
+alias e='emerge'
+alias cdp='cd /etc/portage'
+
+alias less='nvimpager'
 
 alias vim='nvim'
 alias sudo='doas'

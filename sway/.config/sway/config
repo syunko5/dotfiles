@@ -58,7 +58,7 @@ input type:pointer {
 }
 
   seat * hide_cursor 5000
-  seat * hide_cursor when-typing enable
+  # seat * hide_cursor when-typing enable
 
 input type:keyboard {
     xkb_layout "us,us"
@@ -81,6 +81,7 @@ bindsym $mod+e exec $files
 bindsym $mod+a exec $term -a 'flying' pulsemixer
 
 bindsym $mod+s exec openscripts
+bindsym $mod+Shift+n exec notes
 bindsym $mod+Shift+d exec define
 
 bindsym Print exec screenshot
@@ -88,6 +89,8 @@ bindsym $mod+Shift+s exec screenshot
 
 bindsym $mod+q kill
 floating_modifier $mod normal
+
+bindsym $mod+tab exec rofi -show window
 
 bindsym $mod+Shift+r reload
 bindsym $mod+escape exec powermenu
@@ -139,6 +142,8 @@ bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
 #bindsym $mod+a focus parent
 
+bindsym $mod+n sticky toggle
+
 bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 
@@ -169,24 +174,19 @@ bindsym --locked XF86AudioStop exec playerctl stop
 default_border pixel 1
 title_align center
 font JetBrainsMonoNerdFont 10
-
-gaps inner 4
 seat * xcursor_theme WhiteSur-cursors 24
 
-set $bg      #282828
-set $bg1     #3c3836
-set $fg      #ebdbb2
-set $gray    #928374
-set $red     #cc241d
-set $yellow  #d79921
+smart_borders on
+smart_gaps on
+gaps inner 4
+
+include ~/.config/themes/gruvbox/sway
 
 # class                 border  background text  indicator child_border
-client.focused          $yellow $bg1       $fg   $yellow    $yellow
-client.focused_inactive $bg1    $bg        $fg   $bg1       $bg1
-client.unfocused        $bg     $bg        $gray $bg        $bg
-client.urgent           $red    $red       $fg   $red       $red
-client.placeholder      $bg     $bg        $gray $bg        $bg
-client.background $bg
+client.focused          $accent  $surface $fg    $cyan   $accent
+client.unfocused        $muted   $bg      $muted $muted  $muted
+client.focused_inactive $muted   $surface $muted $muted  $muted
+client.urgent           $urgent  $urgent  $bg    $urgent $urgent
 
 # Window rules
 

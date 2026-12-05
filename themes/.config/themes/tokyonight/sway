@@ -1,0 +1,7 @@
+set $bg      #1a1b26
+set $surface #24283b
+set $fg      #c0caf5
+set $muted   #565f89
+set $accent  #7aa2f7
+set $cyan    #7dcfff
+set $urgent  #f7768e

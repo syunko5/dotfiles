@@ -2,6 +2,7 @@
 
 configuration {
     font: "JetBrainsMonoNerdFont 14";
+    display-drun: " ";
     drun-display-format: "{name}";
     show-icons: true;
     kb-row-down: "Control+j,Down,Control+n";
@@ -14,7 +15,7 @@ element-icon {
 }
 
 listview {
-    lines: 5;
+    lines: 10;
 }
 
 window {

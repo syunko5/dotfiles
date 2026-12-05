@@ -1,22 +1,18 @@
-max-visible=3
+include=~/.config/themes/gruvbox/mako
+
+max-visible=4
 anchor=top-right
 font=JetBrainsMonoNerdFont
 
-width=500
-height=2000
+border-size=1
+border-radius=0
+padding=10
+margin=10
+width=360
+height=200
 
 default-timeout=5000
 ignore-timeout=1
 
 icons=1
 markup=1
-
-padding=5
-
-background-color=#282828
-progress-color=#a89984
-text-color=#ebdbb2
-
-border-color=#d79921
-border-size=1
-border-radius=0

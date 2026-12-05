@@ -23,6 +23,7 @@ media-fonts/noto-emoji
 app-eselect/eselect-repository
 app-portage/eix
 app-portage/gentoolkit
+app-portage/genlop
 
 # Cli
 app-admin/doas

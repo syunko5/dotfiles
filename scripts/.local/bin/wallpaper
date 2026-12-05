@@ -6,9 +6,9 @@ choice=$(
 )
 
 if [[ "$choice" == "Nothing" ]]; then
-    pkill swaybg &&
-        notify-send "Wallpaper changed"
+    notify-send "Wallpaper changed" &&
+        pkill swaybg
 elif [[ -n "$choice" ]]; then
-    swaybg -i $HOME/pictures/walls/$choice &&
-        notify-send "Wallpaper changed"
+    notify-send "Wallpaper changed" &&
+        swaybg -i $HOME/pictures/walls/$choice
 fi
