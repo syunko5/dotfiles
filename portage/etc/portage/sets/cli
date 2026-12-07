@@ -10,9 +10,11 @@ dev-util/tree-sitter-cli # Neovim dependency
 
 # File manager
 app-misc/lf
+media-gfx/chafa # Image previews
+media-video/ffmpegthumbnailer # Video previews
 
 # Task manager
-sys-process/htop
+sys-process/btop
 
 # Audio manager
 media-sound/pulsemixer

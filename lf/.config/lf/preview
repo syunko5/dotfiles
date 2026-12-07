@@ -1,0 +1,38 @@
+#!/bin/bash
+
+mime=$(file -Lb --mime-type -- "$1")
+tmpdir=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmpdir"' EXIT
+
+show_image() {
+    chafa -f sixel -s "$2x$3" --animate off --polite on "$1"
+}
+
+case "$mime" in
+    image/*)
+        show_image "$1" "$2" "$3"
+        exit 1
+        ;;
+    video/*)
+        if ffmpegthumbnailer -i "$1" -o "$tmpdir/video.jpg" -s 1200 &&
+           [ -s "$tmpdir/video.jpg" ]; then
+            show_image "$tmpdir/video.jpg" "$2" "$3"
+            exit 1
+        fi
+        echo "Could not create video preview"
+        ;;
+    application/pdf)
+        if mutool draw -q -o "$tmpdir/page.png" -w 1200 "$1" 1 &&
+           [ -s "$tmpdir/page.png" ]; then
+            show_image "$tmpdir/page.png" "$2" "$3"
+            exit 1
+        fi
+        echo "Could not create PDF preview"
+        ;;
+    text/*)
+        cat -- "$1"
+        ;;
+    *)
+        echo "No preview available"
+        ;;
+esac
