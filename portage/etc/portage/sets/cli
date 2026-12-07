@@ -1,3 +1,9 @@
+# Shell
+app-shells/zsh
+app-shells/zsh-syntax-highlighting
+app-shells/zsh-completions
+app-shells/gentoo-zsh-completions
+
 # Text editor
 app-editors/neovim
 dev-util/tree-sitter-cli # Neovim dependency

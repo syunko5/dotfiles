@@ -1,0 +1,20 @@
+#!/bin/sh
+
+alias f='fastfetch'
+alias v='nvim'
+alias do='doas'
+alias c='clear'
+alias l='ls'
+alias h='history'
+alias e='emerge'
+alias cdp='cd /etc/portage'
+
+alias less='nvimpager'
+
+alias vim='nvim'
+alias sudo='doas'
+alias audio='pulsemixer'
+alias news='newsraft'
+
+alias ls='ls -hN --color=auto --group-directories-first'
+alias grep='grep --color=auto'

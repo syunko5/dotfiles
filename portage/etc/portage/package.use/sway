@@ -1,4 +1,5 @@
 gui-wm/sway X -swaybar -swaynag
+gui-wm/swayfx X -swaybar -swaynag
 gui-apps/swaybg gdk-pixbuf
 x11-libs/gdk-pixbuf jpeg
 gui-libs/wlroots X

@@ -1,5 +1,5 @@
 # Kernel
-sys-kernel/gentoo-sources
+sys-kernel/gentoo-kernel
 sys-kernel/linux-firmware
 sys-kernel/installkernel
 sys-boot/grub
@@ -11,7 +11,6 @@ net-misc/chrony
 net-firewall/ufw
 net-misc/dhcpcd
 net-misc/netifrc
-net-p2p/syncthing
 
 # Fonts
 media-fonts/nerdfonts
@@ -40,3 +39,6 @@ sys-fs/btrfs-progs
 
 # NVME udev rules
 sys-block/io-scheduler-udev-rules
+
+# Controller udev rules
+games-util/game-device-udev-rules

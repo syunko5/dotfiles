@@ -2,9 +2,11 @@
 
 # Declare config options array
 declare -a options=(
+    "zshrc - $HOME/dotfiles/zsh/.zshrc"
+    "zprofile - $HOME/dotfiles/zsh/.zprofile"
+    "aliasrc - $HOME/dotfiles/aliasrc/.aliasrc"
     "bashrc - $HOME/dotfiles/bash/.bashrc"
     "bash_profile - $HOME/dotfiles/bash/.bash_profile"
-    "bash_logout - $HOME/dotfiles/bash/.bash_logout"
     "fastfetch - $HOME/dotfiles/fastfetch/.config/fastfetch/config.jsonc"
     "foot - $HOME/dotfiles/foot/.config/foot/foot.ini"
     "mako - $HOME/dotfiles/mako/.config/mako/config"

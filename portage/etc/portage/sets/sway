@@ -1,5 +1,5 @@
 # Sway core
-gui-wm/sway
+gui-wm/swayfx
 gui-apps/swaybg
 x11-libs/gdk-pixbuf #Swaybg dependency
 gui-apps/swayidle

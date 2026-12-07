@@ -23,7 +23,7 @@ set $browser librewolf
 
 # Display config
 
-output DP-1 resolution 3840x2160@240hz render_bit_depth 10 hdr off scale 1.5
+output DP-1 resolution 3840x2160@240hz render_bit_depth 10 hdr off scale 1
 output DP-2 resolution 1920x1080@360hz transform 90 pos 0 0
 
 bindsym $mod+shift+p exec swaymsg output DP-1 hdr toggle
@@ -61,8 +61,8 @@ input type:pointer {
   # seat * hide_cursor when-typing enable
 
 input type:keyboard {
-    xkb_layout "us,us"
-    xkb_variant "colemak"
+    xkb_layout "us"
+    # xkb_variant "colemak"
     xkb_options caps:backspace
     repeat_delay 200
     repeat_rate 35
