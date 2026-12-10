@@ -1,5 +1,5 @@
 # Kernel
-sys-kernel/gentoo-kernel
+sys-kernel/gentoo-kernel-bin
 sys-kernel/linux-firmware
 sys-kernel/installkernel
 sys-boot/grub

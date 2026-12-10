@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 alias f='fastfetch'
 alias v='nvim'

@@ -2,10 +2,11 @@
 autoload -U colors && colors
 PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%M %{$fg[magenta]%}%~%{$fg[red]%}]%{$reset_color%}$%b "
 
-# History in cache directory:
+# History options
 HISTSIZE=10000000
 SAVEHIST=10000000
 HISTFILE="/home/syunko/.cache/zsh_history"
+HISTCONTROL=ignoreboth
 
 # Autocd
 setopt autocd
@@ -13,9 +14,13 @@ setopt autocd
 # Basic auto/tab complete:
 autoload -U compinit
 zstyle ':completion:*' menu select
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33
 zmodload zsh/complist
 compinit
 _comp_options+=(globdots)		# Include hidden files.
+
+# Disable ctrl s
+stty stop undef
 
 # vi mode
 bindkey -v
@@ -32,22 +37,24 @@ bindkey -v '^?' backward-delete-char
 function zle-keymap-select {
   if [[ ${KEYMAP} == vicmd ]] ||
      [[ $1 = 'block' ]]; then
-    echo -ne '\e[1 q'
+    echo -ne '\e[2 q'
   elif [[ ${KEYMAP} == main ]] ||
        [[ ${KEYMAP} == viins ]] ||
        [[ ${KEYMAP} = '' ]] ||
        [[ $1 = 'beam' ]]; then
-    echo -ne '\e[5 q'
+    echo -ne '\e[6 q'
   fi
 }
 zle -N zle-keymap-select
+
 zle-line-init() {
-    zle -K viins # initiate `vi insert` as keymap (can be removed if `bindkey -V` has been set elsewhere)
-    echo -ne "\e[5 q"
+    zle -K viins
+    echo -ne '\e[6 q'
 }
 zle -N zle-line-init
-echo -ne '\e[5 q' # Use beam shape cursor on startup.
-preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
+
+echo -ne '\e[6 q' # Steady beam cursor on startup.
+preexec() { echo -ne '\e[6 q'; } # Steady beam cursor for each new prompt.
 
 # Use lf to switch directories and bind it to ctrl-o
 lfcd () {

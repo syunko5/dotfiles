@@ -33,7 +33,7 @@ cd      c       # CHR
 su      u       # SETUID
 sg      g       # SETGID
 ex             # EXEC
-fi             # FILE
+fi            # FILE
 
 # disable some default filetype icons, let them choose icon by filename
 # ln             # LINK
@@ -173,6 +173,7 @@ fi             # FILE
 *.rproj         󰗆
 *.sol           󰡪
 *.pem           
+*.kdbx          
 
 # file names (vim-devicons) (case-insensitive not supported in lf)
 *gruntfile.coffee       
@@ -184,19 +185,19 @@ fi             # FILE
 *mix.lock               
 *dropbox                
 *.ds_store              
-*.gitconfig             
-*.gitignore             
-*.gitattributes         
+*.gitconfig             
+*.gitignore             
+*.gitattributes         
 *.gitlab-ci.yml         
-*.bashrc                
-*.zshrc                 
-*.zshenv                
-*.zprofile              
+*.bashrc                
+*.zshrc                 
+*.zshenv                
+*.zprofile              
+*.bash_profile          
 *.vimrc                 
 *.gvimrc                
 *_vimrc                 
 *_gvimrc                
-*.bashprofile           
 *favicon.ico            
 *license                
 *node_modules           
@@ -328,10 +329,10 @@ Vagrantfile             
 *.mpg   
 *.mpeg  
 *.m2v   
-*.mkv   
-*.webm  
+*.mkv   
+*.webm  
 *.ogm   
-*.mp4   
+*.mp4   
 *.m4v   
 *.mp4v  
 *.vob   
@@ -356,22 +357,22 @@ Vagrantfile             
 *.ogx   
 
 # audio formats (extensions from dircolors defaults)
-*.aac   
-*.au    
-*.flac  
-*.m4a   
-*.mid   
-*.midi  
-*.mka   
-*.mp3   
-*.mpc   
-*.ogg   
-*.ra    
-*.wav   
-*.oga   
-*.opus  
-*.spx   
-*.xspf  
+*.aac   
+*.au    
+*.flac  
+*.m4a   
+*.mid   
+*.midi  
+*.mka   
+*.mp3   
+*.mpc   
+*.ogg   
+*.ra    
+*.wav   
+*.oga   
+*.opus  
+*.spx   
+*.xspf  
 
 # other formats
-*.pdf   
+*.pdf   
