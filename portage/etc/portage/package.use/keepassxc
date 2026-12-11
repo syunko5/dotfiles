@@ -1,4 +1,4 @@
-app-admin/keepassxc -keyring -network -ssh-agent
+app-admin/keepassxc -*
 
 # required by keepassxc (argument)
 >=sys-libs/zlib-1.4 minizip

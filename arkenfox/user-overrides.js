@@ -36,7 +36,7 @@ user_pref("browser.eme.ui.enabled", false);
 user_pref("network.http.referer.XOriginPolicy", 2); // 0=always (default), 1=only if base domains match, 2=only if hosts match
 
 // Disable IPv6 (If using a VPN)
-//user_pref("network.dns.disableIPv6", true);
+user_pref("network.dns.disableIPv6", true);
 
 // Disable Google Safe Browsing
 user_pref("browser.safebrowsing.malware.enabled", false);

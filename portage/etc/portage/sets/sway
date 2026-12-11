@@ -1,4 +1,4 @@
-# Sway core
+# Sway Core
 gui-wm/sway
 gui-apps/swaybg
 x11-libs/gdk-pixbuf #Swaybg dependency
@@ -12,6 +12,7 @@ gui-apps/mako
 x11-libs/libnotify # Mako dependency
 x11-misc/gammastep
 
+# Gui Apps
 gui-terms/foot
 xfce-base/thunar
 media-gfx/imv

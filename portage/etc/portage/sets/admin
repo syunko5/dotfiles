@@ -8,9 +8,10 @@ sys-boot/grub
 media-video/pipewire
 app-admin/sysklogd
 net-misc/chrony
-net-firewall/ufw
 net-misc/dhcpcd
 net-misc/netifrc
+net-firewall/ufw
+net-vpn/mullvadvpn-app
 
 # Fonts
 media-fonts/nerdfonts
@@ -18,13 +19,13 @@ media-fonts/noto
 media-fonts/noto-cjk
 media-fonts/noto-emoji
 
-# Portage stuff
+# Portage Stuff
 app-eselect/eselect-repository
 app-portage/eix
 app-portage/gentoolkit
 app-portage/genlop
 
-# Cli
+# Tools
 app-admin/doas
 app-admin/stow
 

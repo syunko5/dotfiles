@@ -32,8 +32,10 @@ bindsym $mod+shift+m exec swaymsg output DP-2 toggle
 output * allow_tearing yes
 output * max_render_time off
 
+# Swaybg
 # output * bg $HOME/pictures/walls/lain1.jpg fill
 
+# Swayidle
 exec swayidle -w \
     timeout 60 'swaylock -f -c 000000' \
     timeout 120 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
@@ -51,7 +53,7 @@ workspace 9 output DP-1
 # workspace 10 output DP-1
 
 
-# Output config
+# Input config
 
 input type:pointer {
     accel_profile flat
@@ -68,7 +70,7 @@ input type:keyboard {
     repeat_rate 35
 }
 
-bindsym $mod+alt+space exec swaymsg 'input type:keyboard xkb_switch_layout next' && notify-send 'Changed keyboard layout'
+# bindsym $mod+alt+space exec swaymsg 'input type:keyboard xkb_switch_layout next' && notify-send 'Changed keyboard layout'
 
 # Keybinds
 
@@ -187,6 +189,10 @@ client.focused          $accent  $surface $fg    $cyan   $accent
 client.unfocused        $muted   $bg      $muted $muted  $muted
 client.focused_inactive $muted   $surface $muted $muted  $muted
 client.urgent           $urgent  $urgent  $bg    $urgent $urgent
+
+# Swallowing
+swallow [app_id="^(foot|Alacritty)$"]
+no_swallow [app_id="^(xdg-desktop-portal.*)$"]
 
 # Window rules
 

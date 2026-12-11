@@ -4,19 +4,19 @@ app-shells/zsh-syntax-highlighting
 app-shells/zsh-completions
 app-shells/gentoo-zsh-completions
 
-# Text editor
+# Text Editor
 app-editors/neovim
 dev-util/tree-sitter-cli # Neovim dependency
 
-# File manager
+# File Manager
 app-misc/lf
 media-gfx/chafa # Image previews
 media-video/ffmpegthumbnailer # Video previews
 
-# Task manager
+# Task Manager
 sys-process/btop
 
-# Audio manager
+# Audio Manager
 media-sound/pulsemixer
 
 # Misc

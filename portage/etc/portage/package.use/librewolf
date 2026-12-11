@@ -1,5 +1,0 @@
-www-client/librewolf -pgo -gmp-autoupdate hardened wasm-sandbox hwaccel pulseaudio eme-free system-pipewire system-png openh264
-media-libs/libvpx postproc
-media-libs/libpng apng
-media-libs/freetype harfbuzz
-x11-base/xorg-server xvfb

@@ -1,17 +1,17 @@
-# Browser
+# Web Browser
 www-client/firefox-bin:esr
 
-# Chat apps
+# Messaging Apps
 net-im/vesktop-bin
 net-im/signal-desktop-bin
 
-# Password manager
+# Password Manager
 app-admin/keepassxc
 
-# Screen recording
+# Screen Recording
 media-video/obs-studio
 
-# Torrent client
+# Torrent Client
 net-p2p/qbittorrent
 
 # Misc
